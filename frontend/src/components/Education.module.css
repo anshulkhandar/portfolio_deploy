@@ -1,0 +1,618 @@
+.educationSection {
+  position: relative;
+  z-index: 25;
+  width: 100%;
+  margin-top: 0;
+  padding-bottom: var(--spacing-16);
+  background: transparent;
+  perspective: 1400px;
+  perspective-origin: center top;
+}
+
+/* The physical elevated card sheet that scales up over the screen */
+.elevatedCardSheet {
+  position: relative;
+  width: 86vw;
+  max-width: 1180px;
+  margin: 0 auto;
+  border-radius: 36px;
+  background: linear-gradient(180deg, #120f0b 0%, #0e0b08 35%, #070604 100%);
+  border: 1.5px solid rgba(242, 175, 41, 0.45);
+  box-shadow: 
+    0 40px 120px rgba(0, 0, 0, 0.98),
+    0 0 60px rgba(242, 175, 41, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+  padding: var(--spacing-12) 0 var(--spacing-16) 0;
+  transform-origin: center top;
+  will-change: transform, width, max-width, border-radius, box-shadow;
+}
+
+/* Glowing top card bevel light bar with sweeping glint */
+.cardTopBevel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(242, 175, 41, 0.3) 20%, 
+    rgba(242, 175, 41, 0.9) 50%, 
+    rgba(242, 175, 41, 0.3) 80%, 
+    transparent 100%
+  );
+  box-shadow: 0 0 15px rgba(242, 175, 41, 0.7);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.bevelGlint {
+  position: absolute;
+  top: -1px;
+  left: -20%;
+  width: 25%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #ffffff, rgba(242, 175, 41, 1), transparent);
+  filter: blur(1px);
+  animation: glintTravel 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes glintTravel {
+  0% { left: -25%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 105%; opacity: 0; }
+}
+
+/* Ambient warm radial glow behind the cards */
+.ambientLightAura {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90vw;
+  max-width: 1200px;
+  height: 450px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(242, 175, 41, 0.12) 0%, rgba(242, 175, 41, 0.02) 65%, transparent 100%);
+  filter: blur(50px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Blueprint CAD architectural grid overlay */
+.blueprintGridOverlay {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 25%, black 35%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 25%, black 35%, transparent 95%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Massive kinetic watermark drifting in background */
+.backgroundWatermark {
+  position: absolute;
+  top: 80px;
+  right: -20px;
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-size: clamp(4.5rem, 11vw, 10.5rem);
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.012);
+  -webkit-text-stroke: 1px rgba(242, 175, 41, 0.07);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+/* HUD Telemetry Terminal Widget (Upper Right) */
+.hudWidget {
+  position: absolute;
+  top: 32px;
+  right: clamp(24px, 5vw, 64px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: rgba(18, 20, 26, 0.6);
+  border: 1px solid rgba(242, 175, 41, 0.2);
+  border-radius: 8px;
+  backdrop-filter: blur(12px);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hudIcon {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reticleRing {
+  position: absolute;
+  inset: 0;
+  border: 1.5px dashed var(--color-accent);
+  border-radius: 50%;
+  animation: spinReticle 10s linear infinite;
+}
+
+.reticleCross {
+  width: 4px;
+  height: 4px;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--color-accent);
+}
+
+@keyframes spinReticle {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hudData {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hudLine {
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+}
+
+.hudLineMuted {
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+}
+
+/* Main Container */
+.educationContainer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Section Header */
+.sectionHeader {
+  margin-bottom: var(--spacing-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.taglineBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  background: rgba(242, 175, 41, 0.08);
+  border: 1px solid rgba(242, 175, 41, 0.25);
+  border-radius: 100px;
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-1);
+}
+
+.taglineDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  text-transform: uppercase;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.sectionSubtitle {
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  color: var(--color-text-muted);
+  max-width: 680px;
+  line-height: 1.6;
+}
+
+/* Timeline Architecture with Vertical Power Conduit */
+.timelineWrapper {
+  position: relative;
+  padding-left: 56px;
+  margin-top: var(--spacing-6);
+}
+
+/* Vertical Power Rail (Energy Conduit Line) */
+.powerRailTrack {
+  position: absolute;
+  left: 20px;
+  top: 24px;
+  bottom: 40px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+}
+
+.powerRailFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, var(--color-accent) 30%, #ff8c00 100%);
+  box-shadow: 
+    0 0 10px var(--color-accent),
+    0 0 20px rgba(242, 175, 41, 0.4);
+  transform-origin: top center;
+  border-radius: 2px;
+}
+
+/* Cards Stack */
+.cardsStack {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+/* Single Milestone Card Item */
+.milestoneCard {
+  position: relative;
+  width: 100%;
+}
+
+/* Energy Terminal Node Point on the Conduit */
+.nodePoint {
+  position: absolute;
+  left: -56px;
+  top: 32px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: #090a0d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  transition: all 0.4s ease;
+  transform: translateX(9px); /* Centered directly over the 20px line */
+}
+
+.nodeCore {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent);
+}
+
+.nodePulseRing {
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: pulseWave 3s ease-out infinite;
+}
+
+@keyframes pulseWave {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Card Content Shell - Sleek glassmorphism */
+.cardShell {
+  position: relative;
+  background: linear-gradient(145deg, rgba(18, 21, 28, 0.75) 0%, rgba(12, 14, 18, 0.85) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(242, 175, 41, 0.18);
+  border-radius: 18px;
+  padding: clamp(24px, 4vw, 36px);
+  box-shadow: 
+    0 12px 36px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cardShell:hover {
+  border-color: rgba(242, 175, 41, 0.45);
+  box-shadow: 
+    0 20px 48px rgba(0, 0, 0, 0.7),
+    0 0 32px rgba(242, 175, 41, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-3px);
+}
+
+/* Top Metadata Bar */
+.cardMetaBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.metaLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.nodeTag {
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 0.14em;
+  background: rgba(242, 175, 41, 0.1);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.academicYear {
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+}
+
+.metaRight {
+  display: flex;
+  align-items: center;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  background: rgba(242, 175, 41, 0.1);
+  border: 1px solid rgba(242, 175, 41, 0.3);
+  border-radius: 100px;
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+}
+
+.statusDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  box-shadow: 0 0 6px var(--color-accent);
+}
+
+/* Degree & Institution Typography */
+.degreeBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.degreeTitle {
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  transition: color 0.3s ease;
+}
+
+.cardShell:hover .degreeTitle {
+  color: #fff9ed;
+}
+
+.institutionRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+}
+
+.institutionName {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.metaDivider {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.fieldSpecialization {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+/* Description Text */
+.descriptionText {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #d1d1c7;
+}
+
+/* Key Highlights Bullet Points */
+.highlightsList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  border-left: 2px solid rgba(242, 175, 41, 0.5);
+}
+
+.highlightItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #e5e5dc;
+}
+
+.bulletChevron {
+  color: var(--color-accent);
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* Core Disciplines Chips Cloud */
+.courseworkWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.courseworkLabel {
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.chipsCloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.courseChip {
+  display: inline-block;
+  padding: 5px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #e2e2d8;
+  letter-spacing: 0.02em;
+  transition: all 0.25s ease;
+}
+
+.courseChip:hover {
+  background: rgba(242, 175, 41, 0.12);
+  border-color: rgba(242, 175, 41, 0.35);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Technical Corner Gussets */
+.cardCornerGussetTopRight {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  border-top: 2px solid rgba(242, 175, 41, 0.4);
+  border-right: 2px solid rgba(242, 175, 41, 0.4);
+  border-top-right-radius: 18px;
+  pointer-events: none;
+}
+
+.cardCornerGussetBottomLeft {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-bottom: 2px solid rgba(242, 175, 41, 0.2);
+  border-left: 2px solid rgba(242, 175, 41, 0.2);
+  border-bottom-left-radius: 18px;
+  pointer-events: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .educationSection {
+    margin-top: -36px;
+  }
+
+  .elevatedCardSheet {
+    border-radius: 28px 28px 0 0;
+    padding: var(--spacing-8) 0;
+  }
+
+  .hudWidget {
+    display: none; /* Keep clean on smaller screens */
+  }
+
+  .timelineWrapper {
+    padding-left: 40px;
+  }
+
+  .powerRailTrack {
+    left: 14px;
+  }
+
+  .nodePoint {
+    left: -40px;
+    width: 18px;
+    height: 18px;
+    transform: translateX(5px);
+  }
+
+  .nodeCore {
+    width: 6px;
+    height: 6px;
+  }
+
+  .cardShell {
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .cardMetaBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

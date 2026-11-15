@@ -1,0 +1,105 @@
+.lampContainer {
+  position: absolute;
+  top: 0;
+  right: 6%;
+  width: 140px;
+  height: 360px;
+  z-index: 6;
+  pointer-events: none;
+  user-select: none;
+}
+
+.lampWrapper {
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  position: relative;
+}
+
+.clickableArea {
+  position: absolute;
+  top: 200px;
+  left: 30px;
+  width: 80px;
+  height: 120px;
+  cursor: pointer;
+  pointer-events: auto;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+.clickableArea:hover ~ .lampSvg .tungstenFilament {
+  filter: drop-shadow(0 0 12px #ffaa00) brightness(1.3);
+}
+
+.lampSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Ambient Room Flash (Illuminates the dark room during electrical surges) */
+.roomFlashLight {
+  position: absolute;
+  top: 270px;
+  left: 70px;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(242, 175, 41, 0.3) 0%,
+    rgba(242, 175, 41, 0.12) 30%,
+    rgba(173, 52, 62, 0.04) 60%,
+    transparent 80%
+  );
+  pointer-events: none;
+  filter: blur(40px);
+  z-index: -1;
+  opacity: 0.4;
+  transition: opacity 0.05s ease-out;
+}
+
+/* Spark Canvas */
+.sparkCanvas {
+  position: absolute;
+  top: 0;
+  left: -100px;
+  width: 340px;
+  height: 450px;
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* Power Status Tag */
+.powerStatusTag {
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  color: var(--color-accent);
+  background: rgba(18, 18, 18, 0.85);
+  border: 1px dashed rgba(242, 175, 41, 0.4);
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .lampContainer {
+    right: 2%;
+    width: 110px;
+    height: 300px;
+  }
+  .powerStatusTag {
+    display: none;
+  }
+}

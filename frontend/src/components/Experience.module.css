@@ -1,0 +1,603 @@
+/* ═══════════════════════════════════════════════════════════════════
+   HIGH-VOLTAGE TUNGSTEN ELECTRICAL EXPERIENCE SHOWCASE
+   Aesthetic: Menlo Park High-Voltage Laboratory, Warm Incandescent Glow,
+   Obsidian Charcoal (#070605), Tungsten Amber (#FFAA00, #F2AF29),
+   Warm Alabaster (#F6F2E8). 100% BLUE-FREE, BESPOKE & ELEGANT.
+═══════════════════════════════════════════════════════════════════ */
+
+.experienceSection {
+  position: relative;
+  width: 100%;
+  padding: 110px 0 140px 0;
+  background: var(--color-bg);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   HIGH-VOLTAGE POWER CONDUIT & PLASMA BOLT
+───────────────────────────────────────────────────────────── */
+.conduitDropLine {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 90px;
+  background: linear-gradient(180deg, transparent 0%, rgba(242, 175, 41, 0.6) 30%, #ffaa00 100%);
+  box-shadow: 0 0 16px rgba(255, 170, 0, 0.8), 0 0 30px rgba(242, 175, 41, 0.4);
+  transform-origin: top center;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* Animated plasma spark racing down the conduit */
+.plasmaSpark {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 24px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 0 12px #ffaa00, 0 0 24px #ffaa00;
+  animation: plasmaTravel 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+  z-index: 7;
+}
+
+@keyframes plasmaTravel {
+  0% { top: -20px; opacity: 0; }
+  20% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: 80px; opacity: 0; }
+}
+
+.terminalNodePulse {
+  position: absolute;
+  top: 86px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 
+    0 0 12px #ffffff,
+    0 0 25px #ffaa00,
+    0 0 60px rgba(255, 170, 0, 0.9);
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* Branching Electric Lightning Arc SVG */
+.lightningSvg {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 240px;
+  pointer-events: none;
+  z-index: 8;
+  overflow: visible;
+  opacity: 0;
+}
+
+.lightningBolt {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 10px #ffaa00) drop-shadow(0 0 22px rgba(255, 170, 0, 0.9));
+}
+
+.lightningBranch {
+  fill: none;
+  stroke: #ffd768;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px #ffaa00);
+}
+
+/* Spark Particle Canvas (High Velocity Golden Physics Spills) */
+.sparkCanvas {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1000px;
+  height: 520px;
+  pointer-events: none;
+  z-index: 9;
+}
+
+/* Incandescent Strobe Ignition Flare */
+.strobeFlash {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90vw;
+  max-width: 1400px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    rgba(255, 245, 214, 0.6) 0%,
+    rgba(255, 170, 0, 0.35) 30%,
+    rgba(242, 175, 41, 0.12) 60%,
+    transparent 85%
+  );
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+}
+
+/* Continuous Warm Ambient Tungsten Lighting */
+.ambientTungstenAura {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85vw;
+  max-width: 1300px;
+  height: 500px;
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    rgba(255, 170, 0, 0.15) 0%,
+    rgba(242, 175, 41, 0.06) 45%,
+    transparent 80%
+  );
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   WIDE HEADER WITH ANALOG VOLTAGE TELEMETRY
+───────────────────────────────────────────────────────────── */
+.headerContainer {
+  position: relative;
+  z-index: 5;
+  width: 94vw;
+  max-width: 1400px;
+  margin: 0 auto 48px auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.headerTextGroup {
+  max-width: 700px;
+}
+
+.telemetryRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.circuitStatusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-accent-amber);
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background: rgba(255, 170, 0, 0.08);
+  border: 1px solid rgba(255, 170, 0, 0.32);
+  box-shadow: 0 0 16px rgba(255, 170, 0, 0.16);
+}
+
+.liveArcDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #ffaa00;
+  box-shadow: 0 0 10px #ffaa00, 0 0 20px #ffaa00;
+  animation: arcBlink 2s ease-in-out infinite;
+}
+
+@keyframes arcBlink {
+  0%, 100% { opacity: 1; transform: scale(1.1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.oscilloscopeWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: rgba(18, 15, 12, 0.85);
+  border: 1px solid rgba(242, 175, 41, 0.2);
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.08em;
+}
+
+.oscilloscopeSvg {
+  width: 38px;
+  height: 14px;
+  overflow: visible;
+}
+
+.oscilloscopeLine {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px #ffaa00);
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #f6f2e8;
+  line-height: 1.05;
+  margin-bottom: 12px;
+}
+
+.sectionTitle em {
+  font-family: 'Cinzel', serif;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-shadow: 0 0 25px rgba(242, 175, 41, 0.4);
+  margin: 0 6px;
+}
+
+.sectionSubtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.4vw, 1.125rem);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+/* Tactile Stepper Controls & Conduit Indicator */
+.controlsWrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.timelineConduitPill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  background: rgba(18, 15, 11, 0.8);
+  border: 1px solid rgba(242, 175, 41, 0.25);
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.activeNodeNum {
+  color: var(--color-accent);
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(242, 175, 41, 0.4);
+}
+
+.conduitDots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.activeDot {
+  width: 18px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  box-shadow: 0 0 10px var(--color-accent);
+}
+
+.stepperGroup {
+  display: flex;
+  gap: 8px;
+}
+
+.circuitButton {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(18, 15, 11, 0.85);
+  border: 1px solid rgba(242, 175, 41, 0.35);
+  color: #f6f2e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.circuitButton:hover {
+  background: var(--color-accent);
+  color: #070605;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 20px rgba(242, 175, 41, 0.7);
+  transform: scale(1.08);
+}
+
+.circuitButton:active {
+  transform: scale(0.96);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   WIDE 3D PERSPECTIVE CAROUSEL STAGE
+───────────────────────────────────────────────────────────── */
+.carouselStage {
+  position: relative;
+  width: 96vw;
+  max-width: 1440px;
+  height: 490px;
+  margin: 0 auto;
+  perspective: 1400px;
+  perspective-origin: center center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+}
+
+.carouselStage:active {
+  cursor: grabbing;
+}
+
+/* The 3D Card Anchor */
+.cardAnchor {
+  position: absolute;
+  width: min(92vw, 680px);
+  transform-style: preserve-3d;
+  will-change: transform, opacity, filter;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  justify-content: center;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   PHYSICAL CARD BODY: TUNGSTEN ENERGIZED OBSIDIAN
+───────────────────────────────────────────────────────────── */
+.cardBody {
+  position: relative;
+  width: 100%;
+  padding: 36px 36px 32px 36px;
+  border-radius: 26px;
+  background: linear-gradient(175deg, #13100c 0%, #0c0a07 45%, #070604 100%);
+  border: 1.5px solid rgba(242, 175, 41, 0.22);
+  box-shadow: 
+    0 30px 80px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  overflow: hidden;
+  box-sizing: border-box;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Focused active card state */
+.cardActive .cardBody {
+  border: 1.5px solid rgba(255, 170, 0, 0.7);
+  box-shadow: 
+    0 30px 90px rgba(0, 0, 0, 0.98),
+    0 0 45px rgba(255, 170, 0, 0.32),
+    0 0 90px rgba(242, 175, 41, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Glowing Top Wire Rim on Focused Card */
+.filamentRim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 170, 0, 0.5) 25%, 
+    #ffffff 50%, 
+    rgba(255, 170, 0, 0.5) 75%, 
+    transparent 100%
+  );
+  box-shadow: 0 0 14px #ffaa00;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Tactile Industrial Corner Brackets */
+.bracketTL, .bracketTR, .bracketBL, .bracketBR {
+  position: absolute;
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1;
+  color: rgba(242, 175, 41, 0.5);
+  pointer-events: none;
+  z-index: 4;
+}
+.bracketTL { top: 12px; left: 14px; }
+.bracketTR { top: 12px; right: 14px; }
+.bracketBL { bottom: 12px; left: 14px; }
+.bracketBR { bottom: 12px; right: 14px; }
+
+/* ─────────────────────────────────────────────────────────────
+   CARD INTERNAL CONTENT: ZERO SCROLLBARS, BALANCED DENSITY
+───────────────────────────────────────────────────────────── */
+.cardHeaderMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.circuitTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(242, 175, 41, 0.08);
+  border: 1px solid rgba(242, 175, 41, 0.25);
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--color-accent-amber);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.datePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: #e5dfd3;
+  letter-spacing: 0.02em;
+}
+
+.liveLed {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #39e58c;
+  box-shadow: 0 0 8px #39e58c;
+}
+
+.positionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+  font-weight: 500;
+  color: #f6f2e8;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+  margin-bottom: 8px;
+}
+
+.companyLocation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.companyName {
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 0.01em;
+}
+
+.locationDot {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.locationText {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+/* Concise Narrative Paragraph - 0 Scrollbar Guarantee */
+.cardSummaryText {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: #b5ad9e;
+  margin-bottom: 24px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tech Pills Row */
+.techPillsGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.techPill {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #ded7c8;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: all 0.2s ease;
+}
+
+.cardActive .techPill {
+  border-color: rgba(242, 175, 41, 0.24);
+  background: rgba(242, 175, 41, 0.04);
+}
+
+.techPill:hover {
+  border-color: var(--color-accent-amber);
+  color: #ffffff;
+  background: rgba(255, 170, 0, 0.12);
+}
+
+/* Responsive Scaling */
+@media (max-width: 768px) {
+  .experienceSection {
+    padding: 80px 0 100px 0;
+  }
+  .carouselStage {
+    height: 460px;
+  }
+  .cardBody {
+    padding: 24px 22px;
+    border-radius: 20px;
+  }
+  .cardSummaryText {
+    -webkit-line-clamp: 4;
+  }
+}

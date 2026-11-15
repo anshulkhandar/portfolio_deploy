@@ -1,0 +1,483 @@
+.marqueeSection {
+  position: relative;
+  width: 100%;
+  background-color: #080808;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 24px 0 32px 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Scanline and CRT Pixel Dot Overlay */
+.pixelOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%);
+  background-size: 3px 3px, 100% 3px;
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+/* Subtle CRT phosphor vignette glow */
+.crtVignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(ellipse at center, transparent 65%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+/* Top Label Bar matching reference */
+.headerBar {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 32px 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 5;
+}
+
+.kickerWrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 6px 18px;
+  border-radius: 100px;
+  backdrop-filter: blur(10px);
+  box-shadow: 
+    0 0 16px rgba(255, 51, 102, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.asterisk {
+  color: #ff3366;
+  font-size: 1.2rem;
+  line-height: 1;
+  display: inline-block;
+  filter: drop-shadow(0 0 8px #ff3366);
+  animation: pulseAsterisk 2.2s ease-in-out infinite;
+}
+
+@keyframes pulseAsterisk {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.95; }
+  50% { transform: scale(1.25) rotate(45deg); opacity: 1; filter: drop-shadow(0 0 14px #ff3366); }
+}
+
+.kickerText {
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+}
+
+.pixelBadge {
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: #555550;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pixelDot {
+  width: 5px;
+  height: 5px;
+  background-color: #00ff88;
+  box-shadow: 0 0 6px #00ff88;
+  display: inline-block;
+  animation: blink 1.2s infinite steps(2, start);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+/* Marquee Track Container with gradient fades on edges */
+.marqueeContainer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  will-change: transform;
+  animation: marqueeScroll 45s linear infinite;
+}
+
+.marqueeSection:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Logo Item Container */
+.logoItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 42px;
+  flex-shrink: 0;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  opacity: 0.62;
+  filter: grayscale(1) brightness(0.85);
+  cursor: pointer;
+}
+
+.logoItem:hover {
+  opacity: 1;
+  filter: grayscale(0) brightness(1.2);
+  transform: scale(1.08) translateY(-2px);
+}
+
+/* ========================================================
+   CUSTOM LOGO STYLES (MIMICKING STUDIOS FROM SCREENSHOT)
+   ======================================================== */
+
+/* 1. BLIZZARD STYLE: Gothic Spiked Fantasy / Metal (MERN STACK) */
+.logoBlizzard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 0.9;
+}
+
+.blizzardText {
+  font-family: 'Cinzel', serif;
+  font-size: 1.85rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  background: linear-gradient(180deg, #ffffff 0%, #b8c4d8 55%, #46536c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+  text-transform: uppercase;
+}
+
+.blizzardSub {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.45rem;
+  letter-spacing: 0.45em;
+  color: #718096;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* 2. WILD LIFE STYLE: Heavy Slanted Racing / Action (TAILWIND CSS) */
+.logoWildLife {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: skewX(-12deg);
+}
+
+.wildLifeIcon {
+  width: 24px;
+  height: 24px;
+  fill: #e2e8f0;
+}
+
+.wildLifeText {
+  font-family: 'Russo One', sans-serif;
+  font-size: 1.55rem;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #e2e8f0;
+  letter-spacing: -0.02em;
+}
+
+.wildLifeSub {
+  display: block;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  letter-spacing: 0.08em;
+}
+
+/* 3. ENVAR STYLE: Angular Geometric Origami / Polygonal (TYPESCRIPT) */
+.logoEnvar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.envarText {
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  font-size: 1.45rem;
+  letter-spacing: 0.12em;
+  color: #f1f5f9;
+  text-transform: uppercase;
+}
+
+.envarIcon {
+  width: 28px;
+  height: 28px;
+  color: #f1f5f9;
+}
+
+/* 4. EA STYLE: Circle Seal Emblem (NODE.JS) */
+.logoEA {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eaCircle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* 5. MOJANG STUDIOS STYLE: 8-Bit Pixel Block (AI / ML) */
+.logoMojang {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.mojangMain {
+  font-family: 'Silkscreen', monospace;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  background: #181818;
+  border: 2px solid #525252;
+  padding: 4px 10px;
+  text-shadow: 2px 2px 0px #000;
+  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.8);
+}
+
+.mojangSub {
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.48rem;
+  letter-spacing: 0.35em;
+  color: #a3a3a3;
+  margin-top: 3px;
+  text-transform: uppercase;
+}
+
+/* 6. RIOT GAMES STYLE: Slab Serif Athletic Fist (PYTHON) */
+.logoRiot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.riotIcon {
+  width: 26px;
+  height: 26px;
+  fill: #e2e8f0;
+}
+
+.riotText {
+  font-family: 'Russo One', sans-serif;
+  font-size: 1.45rem;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #f1f5f9;
+}
+
+.riotSub {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  color: #94a3b8;
+}
+
+/* 7. MEDIATONIC STYLE: Geometric Monogram Box (REACT.JS) */
+.logoMediatonic {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mediatonicIcon {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #f8fafc;
+  border-radius: 6px;
+}
+
+.mediatonicText {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f1f5f9;
+}
+
+/* 8. AMAZON GAMES STYLE: Underline Smile Sweep (DEVOPS) */
+.logoAmazon {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.amazonText {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 700;
+  font-size: 1.45rem;
+  letter-spacing: -0.01em;
+  color: #f1f5f9;
+}
+
+.amazonSmile {
+  width: 100%;
+  height: 8px;
+  margin-top: -2px;
+}
+
+/* 9. FORWARD STYLE: Ultra-Wide Minimalist Editorial (NEXT.JS) */
+.logoForward {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.forwardSlash {
+  color: #64748b;
+  font-weight: 300;
+}
+
+/* 10. MONGODB LEAF CREST */
+.logoMongo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mongoLeaf {
+  width: 22px;
+  height: 22px;
+  fill: #e2e8f0;
+}
+
+.mongoText {
+  font-family: 'Russo One', sans-serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  color: #f1f5f9;
+  text-transform: uppercase;
+}
+
+/* 11. C++ RETRO ARCADE PIXEL STENCIL */
+.logoCpp {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.15rem;
+  color: #ffffff;
+  padding: 4px 10px;
+  border-left: 3px solid #ff3366;
+  background: rgba(255, 51, 102, 0.05);
+}
+
+/* 12. GENERIC HIGH-TECH BADGE FOR DYNAMIC ITEMS */
+.logoGeneric {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.12em;
+  color: #e2e8f0;
+  text-transform: uppercase;
+}
+
+.genericDiamond {
+  color: #f2af29;
+  font-size: 0.8rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .headerBar {
+    padding: 0 16px 14px 16px;
+  }
+  .logoItem {
+    padding: 0 24px;
+  }
+  .blizzardText { font-size: 1.4rem; }
+  .wildLifeText { font-size: 1.2rem; }
+  .envarText { font-size: 1.15rem; }
+  .eaCircle { width: 40px; height: 40px; font-size: 0.95rem; }
+  .mojangMain { font-size: 1.05rem; padding: 2px 6px; }
+  .riotText { font-size: 1.15rem; }
+  .mediatonicText { font-size: 1.05rem; }
+  .amazonText { font-size: 1.15rem; }
+  .logoForward { font-size: 1.15rem; letter-spacing: 0.2em; }
+  .logoCpp { font-size: 0.9rem; }
+}

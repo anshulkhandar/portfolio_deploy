@@ -1,0 +1,481 @@
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(6, 5, 4, 0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2.5vw, 32px);
+  animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modalWindow {
+  position: relative;
+  width: 100%;
+  max-width: 1260px;
+  height: min(92vh, 880px);
+  background: radial-gradient(ellipse at 50% 0%, rgba(26, 21, 16, 0.96) 0%, rgba(10, 8, 6, 0.98) 100%);
+  border: 1.5px solid rgba(242, 175, 41, 0.4);
+  border-radius: 24px;
+  box-shadow: 
+    0 30px 100px rgba(0, 0, 0, 0.98),
+    0 0 60px rgba(242, 175, 41, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: zoomUp 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes zoomUp {
+  from { transform: scale(0.94); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Ambient Blueprint Background */
+.blueprintBg {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(242, 175, 41, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 175, 41, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, black 40%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, black 40%, transparent 95%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Modal Header */
+.modalHeader {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(12, 14, 18, 0.5);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.headerBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  background: rgba(242, 175, 41, 0.1);
+  border: 1px solid rgba(242, 175, 41, 0.3);
+  border-radius: 100px;
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+.badgeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent);
+  animation: pulseDot 2s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.modalTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.closeButton {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.closeButton:hover {
+  background: rgba(242, 175, 41, 0.22);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: rotate(90deg) scale(1.08);
+}
+
+/* Category Filter & Search Bar */
+.filterBar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(8, 10, 14, 0.6);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.categoryTabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.categoryTab {
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #b0b0a5;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.categoryTab:hover {
+  color: #ffffff;
+  background: rgba(242, 175, 41, 0.1);
+  border-color: rgba(242, 175, 41, 0.3);
+}
+
+.categoryTabActive {
+  color: #ffffff !important;
+  background: rgba(242, 175, 41, 0.2) !important;
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 0 16px rgba(242, 175, 41, 0.25);
+}
+
+.searchBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchInput {
+  padding: 8px 16px 8px 36px;
+  background: rgba(18, 20, 26, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  width: 180px;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.searchInput:focus {
+  width: 220px;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 12px rgba(242, 175, 41, 0.25);
+}
+
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+/* Scrollable Typographic Grid Viewport */
+.gridScrollArea {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  padding: 28px 32px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.gridScrollArea::-webkit-scrollbar {
+  width: 6px;
+}
+
+.gridScrollArea::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.gridScrollArea::-webkit-scrollbar-thumb {
+  background: rgba(242, 175, 41, 0.3);
+  border-radius: 3px;
+}
+
+.gridScrollArea::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+@media (min-width: 1100px) {
+  .skillsGrid {
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+  }
+}
+
+/* Oversized High-Impact Typographic Skill Card */
+.skillCard {
+  position: relative;
+  background: linear-gradient(145deg, rgba(18, 21, 28, 0.75) 0%, rgba(10, 12, 16, 0.9) 100%);
+  border: 1px solid rgba(242, 175, 41, 0.18);
+  border-radius: 14px;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: 88px;
+}
+
+.skillCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(242, 175, 41, 0.55);
+  box-shadow: 
+    0 16px 36px rgba(0, 0, 0, 0.75),
+    0 0 28px rgba(242, 175, 41, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Ambient floodlight glow on hover */
+.cardGlowAura {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 120%, rgba(242, 175, 41, 0.2) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.skillCard:hover .cardGlowAura {
+  opacity: 1;
+}
+
+/* Moving neon bottom conduit line on hover */
+.conduitLine {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(242, 175, 41, 0.4) 20%, 
+    #ffffff 50%, 
+    rgba(242, 175, 41, 0.4) 80%, 
+    transparent 100%
+  );
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 10px var(--color-accent);
+}
+
+.skillCard:hover .conduitLine {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* Pure, Uncluttered, Large Fancy Skill Name */
+.skillName {
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  font-weight: 700;
+  color: #e5e5dc;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  transition: all 0.25s ease;
+  z-index: 2;
+  position: relative;
+}
+
+.skillCard:hover .skillName {
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(242, 175, 41, 0.6);
+}
+
+/* Subtle circuit node indicator on the right */
+.circuitNode {
+  position: relative;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nodeRing {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.25s ease;
+}
+
+.nodeDot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+  transition: all 0.25s ease;
+}
+
+.skillCard:hover .nodeRing {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 10px var(--color-accent);
+  transform: scale(1.15);
+}
+
+.skillCard:hover .nodeDot {
+  background-color: var(--color-accent);
+  box-shadow: 0 0 6px var(--color-accent);
+}
+
+/* Empty State */
+.emptyState {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--color-text-muted);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+}
+
+/* Modal Footer */
+.modalFooter {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(10, 12, 16, 0.7);
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+
+.footerCount {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.doneBtn {
+  background: linear-gradient(135deg, rgba(242, 175, 41, 0.22) 0%, rgba(242, 175, 41, 0.08) 100%);
+  border: 1.5px solid var(--color-accent);
+  color: #ffffff;
+  padding: 8px 24px;
+  border-radius: 6px;
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 18px rgba(242, 175, 41, 0.2);
+}
+
+.doneBtn:hover {
+  background: var(--color-accent);
+  color: #000000;
+  box-shadow: 0 0 24px rgba(242, 175, 41, 0.5);
+  transform: translateY(-1px);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  .modalWindow {
+    height: 96vh;
+    border-radius: 16px;
+  }
+
+  .modalHeader {
+    padding: 16px 20px;
+  }
+
+  .filterBar {
+    padding: 12px 20px;
+  }
+
+  .gridScrollArea {
+    padding: 18px 20px;
+  }
+
+  .skillsGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .modalFooter {
+    padding: 12px 20px;
+  }
+
+  .skillCard {
+    padding: 18px 20px;
+    min-height: 72px;
+  }
+
+  .skillName {
+    font-size: 1.25rem;
+  }
+}

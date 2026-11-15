@@ -1,0 +1,150 @@
+.powerGridContainer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+/* Glowing Architectural Borders Framing the Hero */
+.glowingBorderFrame {
+  position: absolute;
+  top: 90px;
+  bottom: 35px;
+  left: 36px;
+  right: 36px;
+  pointer-events: none;
+  transition: opacity 0.08s ease;
+}
+
+/* Horizontal Hairlines */
+.borderLineTop,
+.borderLineBottom {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(242, 175, 41, 0.2) 10%,
+    rgba(242, 175, 41, 0.5) 45%,
+    rgba(242, 175, 41, 0.5) 55%,
+    rgba(242, 175, 41, 0.2) 90%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(242, 175, 41, 0.35);
+}
+
+.borderLineTop {
+  top: 0;
+}
+
+.borderLineBottom {
+  bottom: 0;
+}
+
+/* Vertical Hairlines */
+.borderLineLeft,
+.borderLineRight {
+  position: absolute;
+  top: 25px;
+  bottom: 25px;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(242, 175, 41, 0.5) 0%,
+    rgba(242, 175, 41, 0.15) 50%,
+    rgba(242, 175, 41, 0.5) 100%
+  );
+  box-shadow: 0 0 10px rgba(242, 175, 41, 0.25);
+}
+
+.borderLineLeft {
+  left: 0;
+}
+
+.borderLineRight {
+  right: 0;
+}
+
+/* Technical Corner Brackets */
+.cornerBracket {
+  position: absolute;
+  font-family: 'Space Grotesk', monospace;
+  font-size: 1.15rem;
+  font-weight: 300;
+  color: var(--color-accent);
+  text-shadow: 0 0 10px rgba(242, 175, 41, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.cornerLabel {
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.4);
+  text-shadow: none;
+  text-transform: uppercase;
+}
+
+.cornerTopLeft {
+  top: -10px;
+  left: 0;
+}
+
+.cornerTopRight {
+  top: -10px;
+  right: 0;
+}
+
+.cornerBottomLeft {
+  bottom: -4px;
+  left: 0;
+}
+
+.cornerBottomRight {
+  bottom: -4px;
+  right: 0;
+}
+
+/* Pulsing Node on horizontal border */
+.pulseLightNode {
+  position: absolute;
+  top: -2px;
+  left: 45%;
+  width: 5px;
+  height: 5px;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--color-accent);
+  opacity: 0.6;
+}
+
+/* Surging / Blackout Strobe on the Borders */
+.gridSurging .glowingBorderFrame {
+  animation: borderStrobe 1.15s ease-out;
+}
+
+@keyframes borderStrobe {
+  0% { opacity: 1; }
+  18% { opacity: 0.15; }
+  42% { opacity: 1; filter: brightness(1.6) drop-shadow(0 0 12px rgba(242, 175, 41, 0.8)); }
+  60% { opacity: 0.45; }
+  80% { opacity: 0.95; }
+  100% { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .glowingBorderFrame {
+    left: 12px;
+    right: 12px;
+    top: 70px;
+    bottom: 15px;
+  }
+  .cornerLabel {
+    display: none;
+  }
+}

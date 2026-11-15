@@ -2,6 +2,9 @@
 node_modules/
 backend/node_modules/
 frontend/node_modules/
+.pnp
+.pnp.*
+.yarn/*
 
 # IDE / Editor Files
 .vscode/
@@ -24,11 +27,18 @@ build/
 out/
 .next/
 
+# Next.js / TypeScript
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+
 # Misc
 .cache/
 .npm/
 .eslintcache
+.agents/
 
 # Environment Variables
 .env
+.env*.local
 .env.local
