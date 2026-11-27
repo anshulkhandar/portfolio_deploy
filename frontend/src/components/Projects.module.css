@@ -463,6 +463,31 @@
   font-weight: 700;
 }
 
+.modeToggleBtn {
+  background: none;
+  border: none;
+  color: var(--color-accent-amber);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  letter-spacing: inherit;
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(242, 175, 41, 0.1);
+  border: 1px solid rgba(242, 175, 41, 0.25);
+  transition: all 0.2s ease;
+}
+
+.modeToggleBtn:hover {
+  background: rgba(242, 175, 41, 0.22);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 10px rgba(242, 175, 41, 0.3);
+}
+
 .countBadge {
   color: var(--color-text-muted);
 }

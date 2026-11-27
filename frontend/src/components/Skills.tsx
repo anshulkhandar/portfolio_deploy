@@ -130,6 +130,9 @@ export function Skills() {
           onClick={() => setIsModalOpen(true)}
           aria-haspopup="dialog"
           aria-expanded={isModalOpen}
+          data-string="magnetic"
+          data-string-strength="0.32"
+          data-string-radius="70"
         >
           <span>View All Skills</span>
           <span className={styles.btnArrow}>↗</span>

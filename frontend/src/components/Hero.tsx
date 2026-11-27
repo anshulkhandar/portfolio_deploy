@@ -141,6 +141,7 @@ export function Hero() {
 
   return (
     <section 
+      id="hero"
       className={`${styles.hero} ${isSurging ? styles.heroPowerSurge : ''}`} 
       ref={containerRef}
       onPointerMove={handlePointerMove}
@@ -171,7 +172,7 @@ export function Hero() {
         
       <div className={`container ${styles.heroContainer}`}>
         <div className={`hero-text-block ${styles.textContent}`}>
-          <div className={styles.label}>
+          <div className={styles.label} data-string="parallax" data-string-parallax="-0.06">
             <span className={`hero-name-label ${styles.nameHighlight}`}>Anshul Khandar</span>
             <span className={`hero-name-line ${styles.line}`}></span>
           </div>
@@ -195,17 +196,35 @@ export function Hero() {
           </p>
 
           <div className={styles.buttonGroup}>
-            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className={`hero-cta-btn ${styles.primaryButton}`}>
+            <a 
+              href="/resume.pdf" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className={`hero-cta-btn ${styles.primaryButton}`}
+              data-string="magnetic"
+              data-string-strength="0.35"
+              data-string-radius="80"
+            >
               See Resume ↗
             </a>
-            <a href="#contact" className={`hero-cta-btn ${styles.secondaryButton}`}>
+            <a 
+              href="#contact" 
+              className={`hero-cta-btn ${styles.secondaryButton}`}
+              data-string="magnetic"
+              data-string-strength="0.35"
+              data-string-radius="80"
+            >
               Contact Me
             </a>
           </div>
         </div>
 
         <div className={`hero-visual ${styles.visualContent}`}>
-          <div className={styles.geometricArt}>
+          <div 
+            className={styles.geometricArt}
+            data-string="tilt"
+            data-string-tilt-max="10"
+          >
             <DeveloperOrbit />
           </div>
         </div>

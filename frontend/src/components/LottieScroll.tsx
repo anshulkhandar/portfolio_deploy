@@ -1,28 +1,36 @@
 "use client";
-import dynamic from 'next/dynamic';
-import { useEffect, useState } from 'react';
 
-// Dynamically import Lottie to avoid SSR issues
-const Lottie = dynamic(() => import('lottie-react').then(mod => mod.Lottie), { ssr: false });
+import React from "react";
+import styles from "./LottieScroll.module.css";
 
 export function LottieScroll() {
-  const [animationData, setAnimationData] = useState<any>(null);
-
-  useEffect(() => {
-    // If you have a local file, you can import it or fetch it like:
-    // fetch('/lottie/scroll-down.json')
-    //   .then(res => res.json())
-    //   .then(setAnimationData)
-    //   .catch(console.error);
-    
-    // For now, doing nothing to prevent the XML parsing error.
-  }, []);
-
-  if (!animationData) return <div style={{ height: 100 }} />;
+  const handleScrollClick = () => {
+    const target = document.getElementById("expertise");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.scrollBy({ top: window.innerHeight * 0.85, behavior: "smooth" });
+    }
+  };
 
   return (
-    <div style={{ width: 100, height: 100, margin: '0 auto', opacity: 0.7 }}>
-      <Lottie src={animationData} loop={true} autoplay={true} />
-    </div>
+    <button
+      type="button"
+      className={styles.scrollCueWrapper}
+      onClick={handleScrollClick}
+      title="Scroll to explore"
+      aria-label="Scroll down to technical expertise section"
+      data-string="magnetic"
+      data-string-strength="0.3"
+      data-string-radius="60"
+    >
+      <div className={styles.mouseCapsule} aria-hidden="true">
+        <span className={styles.wheelDiode} />
+      </div>
+      <span className={styles.telemetryTicker}>
+        <span>SCROLL TO DESCEND</span>
+        <span className={styles.arrowChevron}>▼</span>
+      </span>
+    </button>
   );
 }

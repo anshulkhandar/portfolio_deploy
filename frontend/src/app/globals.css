@@ -115,3 +115,73 @@ h1, h2, h3, h4, h5, h6 {
   display: inline-block;
   vertical-align: top;
 }
+
+/* ==========================================================================
+   StringTune High-Performance Effects Engine
+   ========================================================================== */
+
+/* 1. Organic Magnetic Pull */
+[string*="magnetic"],
+[data-string*="magnetic"] {
+  display: inline-block;
+  transform: translate3d(calc(var(--magnetic-x, 0) * 1px), calc(var(--magnetic-y, 0) * 1px), 0);
+  will-change: transform;
+}
+
+/* 2. Interactive 3D Spring Tilt */
+[string*="tilt"],
+[data-string*="tilt"] {
+  transform: perspective(1000px) rotateX(calc(var(--tilt-y, 0) * 1deg)) rotateY(calc(var(--tilt-x, 0) * 1deg));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* 3. Combined Tilt + Magnetic */
+[string*="tilt"][string*="magnetic"],
+[data-string*="tilt"][data-string*="magnetic"],
+[string*="tilt"][data-string*="magnetic"],
+[data-string*="tilt"][string*="magnetic"] {
+  transform: perspective(1000px)
+             translate3d(calc(var(--magnetic-x, 0) * 1px), calc(var(--magnetic-y, 0) * 1px), 0)
+             rotateX(calc(var(--tilt-y, 0) * 1deg))
+             rotateY(calc(var(--tilt-x, 0) * 1deg));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* 4. Dynamic Cursor Spotlight Glare */
+[string*="spotlight"],
+[data-string*="spotlight"] {
+  position: relative;
+  overflow: hidden;
+}
+
+[string*="spotlight"]::before,
+[data-string*="spotlight"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(
+    480px circle at calc(50% + cos(calc(var(--spotlight-angle, 0) * 1deg)) * calc(var(--spotlight-distance, 0) * 1px))
+                     calc(50% + sin(calc(var(--spotlight-angle, 0) * 1deg)) * calc(var(--spotlight-distance, 0) * 1px)),
+    rgba(242, 175, 41, 0.22),
+    transparent 65%
+  );
+  z-index: 4;
+}
+
+[string*="spotlight"]:hover::before,
+[data-string*="spotlight"]:hover::before {
+  opacity: 1;
+}
+
+@supports not (background: radial-gradient(circle at calc(cos(1deg) * 1px) 0px, red, transparent)) {
+  [string*="spotlight"]::before,
+  [data-string*="spotlight"]::before {
+    background: radial-gradient(circle at center, rgba(242, 175, 41, 0.18), transparent 70%);
+  }
+}

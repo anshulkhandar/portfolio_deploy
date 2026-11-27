@@ -40,7 +40,7 @@ export function Navigation() {
     <header className={styles.header} ref={navRef}>
       <div className="container">
         <nav className={styles.nav}>
-          <div className={`nav-logo-item ${styles.logo}`}>
+          <div className={`nav-logo-item ${styles.logo}`} data-string="magnetic" data-string-strength="0.25" data-string-radius="50">
             <Link href="/">
               <span className={styles.logoMark}>A</span>
               <span className={styles.logoText}>ANSHUL KHANDAR</span>
@@ -48,19 +48,19 @@ export function Navigation() {
           </div>
           
           <ul className={styles.navLinks}>
-            <li className="nav-link-item">
+            <li className="nav-link-item" data-string="magnetic" data-string-strength="0.2" data-string-radius="45">
               <Link href="/#projects">Projects</Link>
             </li>
-            <li className="nav-link-item">
+            <li className="nav-link-item" data-string="magnetic" data-string-strength="0.2" data-string-radius="45">
               <Link href="/#expertise">Expertise</Link>
             </li>
-            <li className="nav-link-item">
+            <li className="nav-link-item" data-string="magnetic" data-string-strength="0.2" data-string-radius="45">
               <Link href="/#about">About</Link>
             </li>
-            <li className="nav-link-item">
+            <li className="nav-link-item" data-string="magnetic" data-string-strength="0.2" data-string-radius="45">
               <Link href="/gallery">Gallery</Link>
             </li>
-            <li className="nav-link-item">
+            <li className="nav-link-item" data-string="magnetic" data-string-strength="0.3" data-string-radius="60">
               <Link href="/#contact" className={styles.contactBtn}>Contact</Link>
             </li>
           </ul>

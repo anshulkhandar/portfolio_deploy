@@ -12,8 +12,16 @@ if (typeof window !== "undefined") {
 
 export function Projects() {
   const [projects, setProjects] = useState<any[]>([]);
+  const [viewModes, setViewModes] = useState<Record<string, 'preview' | 'schematic'>>({});
   const sectionRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
+
+  const toggleViewMode = (id: string) => {
+    setViewModes(prev => ({
+      ...prev,
+      [id]: prev[id] === 'schematic' ? 'preview' : 'schematic'
+    }));
+  };
 
   useEffect(() => {
     fetchProjects().then((data) => {
@@ -124,7 +132,7 @@ export function Projects() {
         
         {/* Section Header: Changed "Selected Works" to "Projects" */}
         <div className={`proj-header ${styles.header}`}>
-          <div className={`proj-header-badge ${styles.statusBadge}`}>
+          <div className={`proj-header-badge ${styles.statusBadge}`} data-string="parallax" data-string-parallax="-0.08">
             <span className={styles.statusDot} />
             <span>Circuit Archive // Production Systems</span>
           </div>
@@ -144,10 +152,12 @@ export function Projects() {
         {/* Structured 2-Column Project Cards */}
         <ul className={styles.projectList} ref={listRef}>
           {projects.map((project, i) => {
+            const pId = project._id || `proj-${i}`;
             const indexStr = String(i + 1).padStart(2, '0');
             const primaryImage = project.images && project.images.length > 0 ? project.images[0].url : null;
             const liveUrl = project.liveLink || null;
             const gitUrl = project.githubLink || project.githubUrl || null;
+            const currentMode = viewModes[pId] || (primaryImage ? 'preview' : 'schematic');
             
             // Clean up description line breaks for crisp readability
             const cleanDescription = project.description 
@@ -155,7 +165,12 @@ export function Projects() {
               : "High-performance production system designed and built with modern engineering best practices.";
 
             return (
-              <li key={project._id || `proj-${i}`} className={`project-card-item ${styles.projectCard}`}>
+              <li 
+                key={pId} 
+                className={`project-card-item ${styles.projectCard}`}
+                data-string="tilt | spotlight"
+                data-string-tilt-max="6"
+              >
                 
                 {/* ── LEFT COLUMN: Structured Specifications & Narrative ── */}
                 <div className={styles.leftCol}>
@@ -178,7 +193,15 @@ export function Projects() {
                   {project.technologies && project.technologies.length > 0 && (
                     <div className={styles.techTags}>
                       {project.technologies.slice(0, 6).map((t: string) => (
-                        <span key={t} className={`proj-anim-tag ${styles.techTag}`}>{t}</span>
+                        <span 
+                          key={t} 
+                          className={`proj-anim-tag ${styles.techTag}`}
+                          data-string="magnetic"
+                          data-string-strength="0.2"
+                          data-string-radius="35"
+                        >
+                          {t}
+                        </span>
                       ))}
                     </div>
                   )}
@@ -191,6 +214,9 @@ export function Projects() {
                         target="_blank" 
                         rel="noreferrer" 
                         className={`proj-anim-btn ${styles.primaryLink}`}
+                        data-string="magnetic"
+                        data-string-strength="0.32"
+                        data-string-radius="60"
                       >
                         <span>Live Demo</span>
                         <ArrowUpRight size={15} />
@@ -203,6 +229,9 @@ export function Projects() {
                         target="_blank" 
                         rel="noreferrer" 
                         className={`proj-anim-btn ${styles.secondaryLink}`}
+                        data-string="magnetic"
+                        data-string-strength="0.32"
+                        data-string-radius="60"
                       >
                         <GitBranch size={14} />
                         <span>Source Code</span>
@@ -213,14 +242,18 @@ export function Projects() {
 
                 {/* ── RIGHT COLUMN: Hardware Image Plate Holder ── */}
                 <div className={styles.rightCol}>
-                  <div className={`proj-anim-plate ${styles.imagePlateHolder}`}>
+                  <div 
+                    className={`proj-anim-plate ${styles.imagePlateHolder}`}
+                    data-string="tilt"
+                    data-string-tilt-max="10"
+                  >
                     {/* Industrial Corner Brackets */}
                     <span className={styles.bracketTL} aria-hidden="true">┌</span>
                     <span className={styles.bracketTR} aria-hidden="true">┐</span>
                     <span className={styles.bracketBL} aria-hidden="true">└</span>
                     <span className={styles.bracketBR} aria-hidden="true">┘</span>
 
-                    {primaryImage ? (
+                    {currentMode === 'preview' && primaryImage ? (
                       <>
                         <img 
                           src={primaryImage} 
@@ -229,15 +262,6 @@ export function Projects() {
                           loading="lazy"
                         />
                         <div className={styles.imagePlateGlint} aria-hidden="true" />
-                        <div className={styles.imageMetaBar}>
-                          <span className={styles.previewBadge}>
-                            <Layers size={12} />
-                            <span>PREVIEW</span>
-                          </span>
-                          <span className={styles.countBadge}>
-                            01 / {String(project.images.length).padStart(2, '0')}
-                          </span>
-                        </div>
                       </>
                     ) : (
                       <div className={styles.schematicPlaceholder}>
@@ -246,10 +270,36 @@ export function Projects() {
                           <Layers size={22} />
                         </div>
                         <span className={styles.schematicTitle}>Hardware Schematic</span>
-                        <span className={styles.schematicSubtitle}>Production Architecture Specification</span>
+                        <span className={styles.schematicSubtitle}>System Architecture &amp; Protocol Topology</span>
                         <div className={styles.imagePlateGlint} aria-hidden="true" />
                       </div>
                     )}
+
+                    {/* Interactive View Controller Bar */}
+                    <div className={styles.imageMetaBar}>
+                      {primaryImage ? (
+                        <button
+                          type="button"
+                          className={styles.modeToggleBtn}
+                          onClick={() => toggleViewMode(pId)}
+                          title="Click to toggle between UI preview and System CAD schematic"
+                          data-string="magnetic"
+                          data-string-strength="0.25"
+                          data-string-radius="40"
+                        >
+                          <Layers size={13} />
+                          <span>{currentMode === 'preview' ? 'VIEW: LIVE UI' : 'VIEW: CAD SCHEMATIC'}</span>
+                        </button>
+                      ) : (
+                        <span className={styles.previewBadge}>
+                          <Layers size={12} />
+                          <span>SCHEMATIC</span>
+                        </span>
+                      )}
+                      <span className={styles.countBadge}>
+                        01 / {String(project.images?.length || 1).padStart(2, '0')}
+                      </span>
+                    </div>
                   </div>
                 </div>
 

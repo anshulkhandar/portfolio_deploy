@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { StringTuneManager } from "@/components/StringTuneManager";
 
 export const metadata: Metadata = {
-  title: "Creative Developer | Portfolio",
-  description: "A kinetic editorial design and creative computing portfolio.",
+  title: "Anshul Khandar | Backend & AI Developer",
+  description: "A kinetic cyber-editorial portfolio of Anshul Khandar.",
 };
 
 export default function RootLayout({
@@ -13,7 +14,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <StringTuneManager />
+        {children}
+      </body>
     </html>
   );
 }

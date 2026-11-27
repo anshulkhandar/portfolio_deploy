@@ -349,7 +349,11 @@ export function Education() {
                   </div>
 
                   {/* Card Content Shell */}
-                  <div className={styles.cardShell}>
+                  <div 
+                    className={styles.cardShell}
+                    data-string="tilt | spotlight"
+                    data-string-tilt-max="5"
+                  >
                     
                     {/* Top Metadata Strip */}
                     <div className={styles.cardMetaBar}>
@@ -402,7 +406,13 @@ export function Education() {
                         <span className={styles.courseworkLabel}>CORE DISCIPLINES:</span>
                         <div className={styles.chipsCloud}>
                           {edu.coursework.map((course, cIdx) => (
-                            <span key={`course-${cIdx}`} className={styles.courseChip}>
+                            <span 
+                              key={`course-${cIdx}`} 
+                              className={styles.courseChip}
+                              data-string="magnetic"
+                              data-string-strength="0.18"
+                              data-string-radius="30"
+                            >
                               {course}
                             </span>
                           ))}

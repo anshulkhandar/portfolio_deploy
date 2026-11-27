@@ -215,7 +215,11 @@ export function DeveloperOrbit() {
         </svg>
 
         {/* Center Focus Card */}
-        <div className={styles.centerCard}>
+        <div 
+          className={styles.centerCard}
+          data-string="tilt | spotlight"
+          data-string-tilt-max="12"
+        >
           {/* Top Dynamic Category Badge */}
           <div className={styles.centerBadge}>
             <span className={styles.badgeLine} />

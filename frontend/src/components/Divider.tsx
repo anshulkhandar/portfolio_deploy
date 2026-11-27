@@ -51,7 +51,13 @@ export function Divider() {
     <div className={styles.dividerContainer} ref={containerRef}>
       <div className={styles.conduitWrapper}>
         <div className={`divider-line ${styles.line} ${styles.left}`}></div>
-        <div className={`divider-icon ${styles.transformerNode}`}>
+        <div 
+          className={`divider-icon ${styles.transformerNode}`}
+          data-string="magnetic"
+          data-string-strength="0.4"
+          data-string-radius="60"
+          title="Electrical Junction Node"
+        >
           <div className={styles.nodeCore}></div>
           <div className={styles.nodePulse}></div>
           <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="1.8" fill="none">

@@ -1,0 +1,238 @@
+.hudContainer {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Glass cyber rail frame */
+.railCard {
+  pointer-events: auto;
+  background: rgba(10, 8, 6, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(242, 175, 41, 0.22);
+  border-radius: 24px;
+  padding: 16px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 16px rgba(242, 175, 41, 0.08);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.railCard:hover {
+  border-color: rgba(242, 175, 41, 0.45);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75), 0 0 24px rgba(242, 175, 41, 0.15);
+}
+
+/* Telemetry Header Badge */
+.telemetryHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.liveLed {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent-amber);
+  box-shadow: 0 0 8px var(--color-accent-amber);
+  animation: pulseLed 2s infinite ease-in-out;
+}
+
+@keyframes pulseLed {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); box-shadow: 0 0 12px var(--color-accent-amber); }
+}
+
+.percentText {
+  font-family: 'Space Grotesk', var(--font-body), monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vertical Laser Track Conduit */
+.conduitTrack {
+  position: relative;
+  width: 2px;
+  height: 140px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.laserFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(180deg, var(--color-accent) 0%, var(--color-accent-amber) 100%);
+  box-shadow: 0 0 8px var(--color-accent);
+  border-radius: 2px;
+  transition: height 0.1s linear;
+}
+
+/* Checkpoint Navigation Nodes */
+.nodesList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nodeItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nodeButton {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: inherit;
+}
+
+.nodeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nodeButton:hover .nodeDot {
+  background: var(--color-accent);
+  transform: scale(1.35);
+  box-shadow: 0 0 10px var(--color-accent);
+}
+
+.nodeActive .nodeDot {
+  background: var(--color-accent-amber);
+  border-color: var(--color-accent);
+  transform: scale(1.4);
+  box-shadow: 0 0 12px var(--color-accent-glow);
+}
+
+/* Interactive Floating Section Label Tooltip */
+.nodeTooltip {
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  background: rgba(7, 6, 5, 0.94);
+  border: 1px solid rgba(242, 175, 41, 0.35);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.nodeTooltipAccent {
+  color: var(--color-accent);
+  margin-right: 4px;
+}
+
+.nodeButton:hover .nodeTooltip,
+.nodeActive .nodeTooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Warp To Top Quick Button */
+.warpTopBtn {
+  pointer-events: auto;
+  background: rgba(17, 15, 12, 0.85);
+  border: 1px solid rgba(242, 175, 41, 0.25);
+  color: var(--color-accent);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.8);
+}
+
+.warpTopVisible {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.warpTopBtn:hover {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 16px var(--color-accent-glow);
+  transform: scale(1.1);
+}
+
+/* Mobile Adaptive Docking */
+@media (max-width: 900px) {
+  .hudContainer {
+    right: 14px;
+    bottom: 20px;
+    top: auto;
+    transform: none;
+  }
+
+  .conduitTrack,
+  .nodesList,
+  .telemetryHeader {
+    display: none;
+  }
+
+  .railCard {
+    display: none;
+  }
+
+  .warpTopBtn {
+    width: 42px;
+    height: 42px;
+    font-size: 0.85rem;
+    background: rgba(10, 8, 6, 0.9);
+    border-color: var(--color-accent);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+  }
+}
+

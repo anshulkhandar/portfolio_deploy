@@ -434,6 +434,9 @@ export function Experience() {
               onClick={handlePrev}
               title="Previous Experience"
               aria-label="Previous Experience Card"
+              data-string="magnetic"
+              data-string-strength="0.35"
+              data-string-radius="60"
             >
               ←
             </button>
@@ -442,6 +445,9 @@ export function Experience() {
               onClick={handleNext}
               title="Next Experience"
               aria-label="Next Experience Card"
+              data-string="magnetic"
+              data-string-strength="0.35"
+              data-string-radius="60"
             >
               →
             </button>
@@ -519,7 +525,7 @@ export function Experience() {
                 }
               }}
             >
-              <article className={styles.cardBody}>
+              <article className={styles.cardBody} data-string={isCenter ? "spotlight" : undefined}>
                 {/* Glowing Filament Wire Rim on Active Card */}
                 {isCenter && <div className={styles.filamentRim} aria-hidden="true" />}
 

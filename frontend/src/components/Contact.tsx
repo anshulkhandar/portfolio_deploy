@@ -107,7 +107,7 @@ export function Contact() {
       <div className="container">
         <div className={styles.grid}>
           <div className="contact-info">
-            <div className={`contact-badge ${styles.statusBadge}`}>
+            <div className={`contact-badge ${styles.statusBadge}`} data-string="parallax" data-string-parallax="-0.08">
               <span className={styles.statusDot} />
               <span>Telegraph Terminal // Live Channel</span>
             </div>
@@ -117,13 +117,22 @@ export function Contact() {
             <p className={`contact-sub ${styles.subtitle}`}>
               Open for full-stack engineering opportunities, ambitious startup architectures, and high-impact collaborations.
             </p>
-            <div className={`contact-email ${styles.contactDetails}`}>
+            <div 
+              className={`contact-email ${styles.contactDetails}`}
+              data-string="tilt | spotlight"
+              data-string-tilt-max="5"
+            >
               <p>anshulkhandar@gmail.com</p>
             </div>
           </div>
           
           <div className="contact-form">
-            <form onSubmit={handleSubmit} className={`contact-form-panel ${styles.form}`}>
+            <form 
+              onSubmit={handleSubmit} 
+              className={`contact-form-panel ${styles.form}`}
+              data-string="tilt | spotlight"
+              data-string-tilt-max="4"
+            >
               <div className={`form-group ${styles.inputGroup}`}>
                 <label htmlFor="name" style={{ display: 'block' }}>Name</label>
                 <input type="text" id="name" name="name" required onFocus={handleFocus} onBlur={handleBlur} />
@@ -141,7 +150,14 @@ export function Contact() {
                 <textarea id="message" name="message" rows={5} required onFocus={handleFocus} onBlur={handleBlur}></textarea>
               </div>
               
-              <button type="submit" className={`submit-btn ${styles.submitBtn}`} disabled={status === 'loading'}>
+              <button 
+                type="submit" 
+                className={`submit-btn ${styles.submitBtn}`} 
+                disabled={status === 'loading'}
+                data-string="magnetic"
+                data-string-strength="0.35"
+                data-string-radius="75"
+              >
                 {status === 'loading' ? 'Sending...' : 'Send Message'}
               </button>
               
