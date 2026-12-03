@@ -105,6 +105,7 @@ export default function AdminPage() {
         const res = await fetch(`${API_URL}/messages`, { headers: authHeaders() });
         if (res.status === 401 || res.status === 403) {
           localStorage.removeItem("admin_token");
+          setAuthError("Session expired or invalid token. Please sign in again.");
           setToken(null);
           return;
         }

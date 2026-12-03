@@ -142,8 +142,10 @@ passport.deserializeUser(async (id, done) => {
 
 // Auth Middleware
 const authenticateToken = (req, res, next) => {
-    const token = req.header('Authorization');
-    if (!token) return res.status(401).json({ error: 'Access denied. No token provided.' });
+    const rawHeader = req.header('Authorization');
+    if (!rawHeader) return res.status(401).json({ error: 'Access denied. No token provided.' });
+
+    const token = rawHeader.startsWith('Bearer ') ? rawHeader.slice(7).trim() : rawHeader.trim();
 
     try {
         const verified = jwt.verify(token, process.env.JWT_SECRET || 'SECRET_KEY');
