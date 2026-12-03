@@ -62,7 +62,7 @@ export function ScrollHUD() {
 
   return (
     <aside className={styles.hudContainer} aria-label="Page Telemetry Navigation HUD">
-      <div className={styles.railCard} data-string="tilt" data-string-tilt-max="4">
+      <div className={styles.railCard}>
         {/* Telemetry Header */}
         <div className={styles.telemetryHeader}>
           <span className={styles.liveLed} title="System Live" />

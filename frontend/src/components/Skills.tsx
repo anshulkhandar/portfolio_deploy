@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState, useMemo, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { fetchSkills } from '@/lib/api';
@@ -17,32 +17,9 @@ interface SkillItem {
   category: string;
 }
 
-const DEFAULT_SKILLS: SkillItem[] = [
-  { _id: '1', name: "MERN Stack", category: "Full-Stack" },
-  { _id: '2', name: "Full-Stack Development", category: "Full-Stack" },
-  { _id: '3', name: "Web Development", category: "Full-Stack" },
-  { _id: '4', name: "AI / ML", category: "Specialization" },
-  { _id: '5', name: "Node.js", category: "Backend" },
-  { _id: '6', name: "React.js", category: "Frontend" },
-  { _id: '7', name: "Tailwind CSS & Vanilla CSS", category: "Frontend" },
-  { _id: '8', name: "Render DevOps", category: "DevOps & Cloud" },
-  { _id: '9', name: "MongoDB", category: "Databases" },
-  { _id: '10', name: "Rapid Prototyping", category: "Engineering" },
-  { _id: '11', name: "Problem Solving", category: "Engineering" },
-  { _id: '12', name: "Python", category: "Languages" },
-  { _id: '13', name: "Java", category: "Languages" },
-  { _id: '14', name: "C++", category: "Languages" },
-  { _id: '15', name: "C", category: "Languages" },
-  { _id: '16', name: "JavaScript", category: "Languages" },
-  { _id: '17', name: "HTML & CSS", category: "Frontend" },
-  { _id: '18', name: "Teamwork", category: "Collaboration" },
-  { _id: '19', name: "Event Management", category: "Leadership" }
-];
-
 export function Skills() {
-  const [skills, setSkills] = useState<SkillItem[]>(DEFAULT_SKILLS);
+  const [skills, setSkills] = useState<SkillItem[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [activeCategory, setActiveCategory] = useState<string>('All');
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -98,21 +75,6 @@ export function Skills() {
       document.body.style.overflow = '';
     };
   }, [isModalOpen]);
-
-  // Extract unique categories
-  const categories = useMemo(() => {
-    const set = new Set<string>();
-    skills.forEach(s => {
-      if (s.category) set.add(s.category);
-    });
-    return ['All', ...Array.from(set)];
-  }, [skills]);
-
-  // Filter skills based on selected category
-  const filteredSkills = useMemo(() => {
-    if (activeCategory === 'All') return skills;
-    return skills.filter(s => s.category === activeCategory);
-  }, [skills, activeCategory]);
 
   return (
     <section id="expertise" className={styles.skillsSection} ref={sectionRef}>

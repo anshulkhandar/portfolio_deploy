@@ -49,13 +49,16 @@ export function Navigation() {
           
           <ul className={styles.navLinks}>
             <li className="nav-link-item" data-string="magnetic" data-string-strength="0.2" data-string-radius="45">
-              <Link href="/#projects">Projects</Link>
-            </li>
-            <li className="nav-link-item" data-string="magnetic" data-string-strength="0.2" data-string-radius="45">
               <Link href="/#expertise">Expertise</Link>
             </li>
             <li className="nav-link-item" data-string="magnetic" data-string-strength="0.2" data-string-radius="45">
-              <Link href="/#about">About</Link>
+              <Link href="/#education">Education</Link>
+            </li>
+            <li className="nav-link-item" data-string="magnetic" data-string-strength="0.2" data-string-radius="45">
+              <Link href="/#experience">Experience</Link>
+            </li>
+            <li className="nav-link-item" data-string="magnetic" data-string-strength="0.2" data-string-radius="45">
+              <Link href="/#projects">Projects</Link>
             </li>
             <li className="nav-link-item" data-string="magnetic" data-string-strength="0.2" data-string-radius="45">
               <Link href="/gallery">Gallery</Link>

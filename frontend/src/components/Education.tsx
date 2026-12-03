@@ -73,40 +73,19 @@ const DEFAULT_EDUCATION: EducationItem[] = [
 ];
 
 export function Education() {
-  const [educationList, setEducationList] = useState<EducationItem[]>(DEFAULT_EDUCATION);
+  const [educationList, setEducationList] = useState<EducationItem[]>([]);
   const sectionRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     fetchEducation()
       .then((data) => {
-        if (data && Array.isArray(data) && data.length > 0) {
-          // Merge API data with rich fallback metadata if fields are sparse
-          const merged = data.map((item: any, i: number) => {
-            const fallback = DEFAULT_EDUCATION[i] || DEFAULT_EDUCATION[0];
-            return {
-              ...fallback,
-              ...item,
-              degree: item.degree || item.title || fallback.degree,
-              institution: item.institution || item.school || fallback.institution,
-              startDate: item.startDate || fallback.startDate,
-              endDate: item.endDate || fallback.endDate || item.duration || 'Present',
-              description: item.description || fallback.description,
-              field: item.field || fallback.field,
-              highlights: item.highlights || fallback.highlights,
-              coursework: item.coursework || fallback.coursework
-            };
-          });
-
-          // If the DB only has 1 record so far, append secondary education so the timeline has a complete sequence
-          if (merged.length < DEFAULT_EDUCATION.length) {
-            merged.push(...DEFAULT_EDUCATION.slice(merged.length));
-          }
-          setEducationList(merged);
+        if (data && Array.isArray(data)) {
+          setEducationList(data);
         }
       })
       .catch((err) => {
-        console.warn('Using default education data:', err);
+        console.error('Failed to fetch education:', err);
       });
   }, []);
 
@@ -351,8 +330,7 @@ export function Education() {
                   {/* Card Content Shell */}
                   <div 
                     className={styles.cardShell}
-                    data-string="tilt | spotlight"
-                    data-string-tilt-max="5"
+                    data-string="spotlight"
                   >
                     
                     {/* Top Metadata Strip */}

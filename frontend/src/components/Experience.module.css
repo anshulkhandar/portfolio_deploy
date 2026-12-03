@@ -370,11 +370,62 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: grab;
+  cursor: none;
 }
 
-.carouselStage:active {
-  cursor: grabbing;
+.hoverCursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  margin-top: -28px;
+  pointer-events: none;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(12, 10, 7, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 16px rgba(242, 175, 41, 0.25);
+  color: var(--color-accent);
+  font-size: 1.15rem;
+  font-weight: 700;
+  will-change: transform;
+}
+
+.hoverCursorRing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.hoverCursorTrack {
+  fill: none;
+  stroke: rgba(242, 175, 41, 0.18);
+  stroke-width: 2.5;
+}
+
+.hoverCursorProgress {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.06s linear;
+}
+
+@media (hover: none) {
+  .carouselStage {
+    cursor: pointer;
+  }
+  .hoverCursor {
+    display: none;
+  }
 }
 
 /* The 3D Card Anchor */
@@ -412,12 +463,11 @@
 
 /* Focused active card state */
 .cardActive .cardBody {
-  border: 1.5px solid rgba(255, 170, 0, 0.7);
-  box-shadow: 
-    0 30px 90px rgba(0, 0, 0, 0.98),
-    0 0 45px rgba(255, 170, 0, 0.32),
-    0 0 90px rgba(242, 175, 41, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(242, 175, 41, 0.38);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.9),
+    0 0 28px rgba(242, 175, 41, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 /* Glowing Top Wire Rim on Focused Card */

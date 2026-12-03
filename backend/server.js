@@ -198,8 +198,10 @@ app.get('/api/auth/google',
     passport.authenticate('google', { scope: ['profile', 'email'] })
 );
 
+const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3000';
+
 app.get('/api/auth/google/callback', 
-    passport.authenticate('google', { failureRedirect: '/panel_access_98342.html?error=unauthorized', session: false }),
+    passport.authenticate('google', { failureRedirect: `${FRONTEND_URL}/admin?error=unauthorized`, session: false }),
     (req, res) => {
         // Generate JWT
         const token = jwt.sign(
@@ -207,8 +209,8 @@ app.get('/api/auth/google/callback',
             process.env.JWT_SECRET || 'SECRET_KEY',
             { expiresIn: '1d' }
         );
-        // Redirect to dashboard with token
-        res.redirect(`/dashboard_74829.html?token=${token}`);
+        // Redirect to admin dashboard with token
+        res.redirect(`${FRONTEND_URL}/admin?token=${token}`);
     }
 );
 

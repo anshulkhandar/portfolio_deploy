@@ -168,8 +168,7 @@ export function Projects() {
               <li 
                 key={pId} 
                 className={`project-card-item ${styles.projectCard}`}
-                data-string="tilt | spotlight"
-                data-string-tilt-max="6"
+                data-string="spotlight"
               >
                 
                 {/* ── LEFT COLUMN: Structured Specifications & Narrative ── */}
@@ -244,8 +243,7 @@ export function Projects() {
                 <div className={styles.rightCol}>
                   <div 
                     className={`proj-anim-plate ${styles.imagePlateHolder}`}
-                    data-string="tilt"
-                    data-string-tilt-max="10"
+                    data-string="spotlight"
                   >
                     {/* Industrial Corner Brackets */}
                     <span className={styles.bracketTL} aria-hidden="true">┌</span>

@@ -220,11 +220,7 @@ export function Hero() {
         </div>
 
         <div className={`hero-visual ${styles.visualContent}`}>
-          <div 
-            className={styles.geometricArt}
-            data-string="tilt"
-            data-string-tilt-max="10"
-          >
+          <div className={styles.geometricArt}>
             <DeveloperOrbit />
           </div>
         </div>

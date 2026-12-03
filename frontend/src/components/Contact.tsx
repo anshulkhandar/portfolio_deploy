@@ -119,8 +119,7 @@ export function Contact() {
             </p>
             <div 
               className={`contact-email ${styles.contactDetails}`}
-              data-string="tilt | spotlight"
-              data-string-tilt-max="5"
+              data-string="spotlight"
             >
               <p>anshulkhandar@gmail.com</p>
             </div>
@@ -130,8 +129,7 @@ export function Contact() {
             <form 
               onSubmit={handleSubmit} 
               className={`contact-form-panel ${styles.form}`}
-              data-string="tilt | spotlight"
-              data-string-tilt-max="4"
+              data-string="spotlight"
             >
               <div className={`form-group ${styles.inputGroup}`}>
                 <label htmlFor="name" style={{ display: 'block' }}>Name</label>

@@ -35,9 +35,12 @@ export function StringTuneManager() {
       }
     }
 
-    init();
+    const timer = setTimeout(() => {
+      init();
+    }, 80);
 
     return () => {
+      clearTimeout(timer);
       isCancelled = true;
       try {
         if (tuneInstance && typeof tuneInstance.destroy === "function") {

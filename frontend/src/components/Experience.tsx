@@ -76,44 +76,30 @@ interface Spark {
 }
 
 export function Experience() {
-  const [experiences, setExperiences] = useState<ExperienceItem[]>(DEFAULT_EXPERIENCES);
+  const [experiences, setExperiences] = useState<ExperienceItem[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+  const [cursorPos, setCursorPos] = useState<{ x: number; y: number } | null>(null);
+  const [hoverSide, setHoverSide] = useState<'left' | 'right' | null>(null);
+  const [autoProgress, setAutoProgress] = useState(0);
 
   const sectionRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const sparkCanvasRef = useRef<HTMLCanvasElement>(null);
   const sparksRef = useRef<Spark[]>([]);
 
-  const mouseStartXRef = useRef(0);
-  const isMouseDownRef = useRef(false);
   const touchStartXRef = useRef(0);
 
   // Fetch experiences directly from MongoDB API
   useEffect(() => {
     fetchExperience()
       .then((data) => {
-        if (data && Array.isArray(data) && data.length > 0) {
-          const formatted = data.map((item: any, i: number) => {
-            const fallback = DEFAULT_EXPERIENCES[i] || DEFAULT_EXPERIENCES[0];
-            return {
-              _id: item._id || fallback._id,
-              company: item.company || fallback.company,
-              position: item.position || item.role || item.title || fallback.position,
-              location: item.location || fallback.location,
-              startDate: item.startDate || fallback.startDate,
-              endDate: item.endDate || fallback.endDate || 'Present',
-              description: fallback.description,
-              technologies: Array.isArray(item.technologies) && item.technologies.length > 0
-                ? item.technologies
-                : fallback.technologies
-            };
-          });
-          setExperiences(formatted);
+        if (data && Array.isArray(data)) {
+          setExperiences(data);
         }
       })
       .catch((err) => {
-        console.warn('Using default experiences:', err);
+        console.error('Failed to fetch experiences:', err);
       });
   }, []);
 
@@ -206,25 +192,42 @@ export function Experience() {
 
   const handleNext = useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % experiences.length);
+    setAutoProgress(0);
     emitSparks(14);
   }, [experiences.length, emitSparks]);
 
   const handlePrev = useCallback(() => {
     setActiveIndex((prev) => (prev - 1 + experiences.length) % experiences.length);
+    setAutoProgress(0);
     emitSparks(14);
   }, [experiences.length, emitSparks]);
 
-  // Flash scroll: Rhythmic auto-progression stepping one-by-one into focus
-  // Pauses automatically when user hovers over the cards
+  // Flash scroll: Rhythmic auto-progression with smooth circular loader sync
   useEffect(() => {
-    if (isHovered || experiences.length <= 1) return;
+    if (experiences.length <= 1) return;
 
-    const timer = setInterval(() => {
-      handleNext();
-    }, 3600);
+    const durationMs = 3600;
+    let startTime = performance.now();
+    let frameId: number;
 
-    return () => clearInterval(timer);
-  }, [isHovered, experiences.length, handleNext]);
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / durationMs);
+      setAutoProgress(progress);
+
+      if (elapsed >= durationMs) {
+        startTime = now;
+        setActiveIndex((prev) => (prev + 1) % experiences.length);
+        setAutoProgress(0);
+        emitSparks(14);
+      }
+
+      frameId = requestAnimationFrame(tick);
+    };
+
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, [activeIndex, experiences.length, emitSparks]);
 
   // High-Voltage Electrical Power Surge On-Scroll Ingress
   useEffect(() => {
@@ -287,26 +290,18 @@ export function Experience() {
         },
         "-=0.5"
       )
-      // 6. The 3D Cards power up with authentic cathode vacuum tube flicker
-      .fromTo(".exp-card-anchor",
-        { scale: 0.78, y: 80, opacity: 0, filter: "brightness(0.3) blur(10px)" },
+      // 6. The 3D Stage powers up without clobbering individual card inline styles
+      .fromTo(stageRef.current,
+        { scale: 0.9, y: 60, opacity: 0 },
         { 
           scale: 1, 
           y: 0, 
           opacity: 1, 
-          filter: "brightness(1.6) blur(0px)",
-          duration: 0.45, 
-          stagger: 0.1, 
+          duration: 0.55, 
           ease: "power3.out" 
         },
         "-=0.4"
       )
-      // Settle from ignition surge to steady warm tungsten glow
-      .to(".exp-card-anchor", {
-        filter: "brightness(1) blur(0px)",
-        duration: 0.4,
-        ease: "power2.out"
-      })
       // Stagger inner card typography & pills smoothly
       .fromTo(".exp-inner-anim",
         { opacity: 0, y: 15 },
@@ -319,20 +314,20 @@ export function Experience() {
     return () => ctx.revert();
   }, [emitSparks]);
 
-  // Horizontal Drag & Touch Swipe (Does NOT intercept vertical page scroll!)
-  const handleMouseDown = (e: React.MouseEvent) => {
-    isMouseDownRef.current = true;
-    mouseStartXRef.current = e.clientX;
+  const handleStageMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!stageRef.current) return;
+    const rect = stageRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    setCursorPos({ x, y });
+    setHoverSide(x < rect.width / 2 ? 'left' : 'right');
   };
 
-  const handleMouseUp = (e: React.MouseEvent) => {
-    if (!isMouseDownRef.current) return;
-    isMouseDownRef.current = false;
-    const diff = e.clientX - mouseStartXRef.current;
-    if (diff < -45) {
-      handleNext();
-    } else if (diff > 45) {
+  const handleStageClick = () => {
+    if (hoverSide === 'left') {
       handlePrev();
+    } else if (hoverSide === 'right') {
+      handleNext();
     }
   };
 
@@ -462,13 +457,34 @@ export function Experience() {
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => {
           setIsHovered(false);
-          isMouseDownRef.current = false;
+          setCursorPos(null);
+          setHoverSide(null);
         }}
-        onMouseDown={handleMouseDown}
-        onMouseUp={handleMouseUp}
+        onMouseMove={handleStageMouseMove}
+        onClick={handleStageClick}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
+        {cursorPos && hoverSide && (
+          <div
+            className={styles.hoverCursor}
+            style={{ transform: `translate3d(${cursorPos.x}px, ${cursorPos.y}px, 0)` }}
+            aria-hidden="true"
+          >
+            <svg className={styles.hoverCursorRing} viewBox="0 0 56 56">
+              <circle className={styles.hoverCursorTrack} cx="28" cy="28" r="24" />
+              <circle
+                className={styles.hoverCursorProgress}
+                cx="28"
+                cy="28"
+                r="24"
+                strokeDasharray={2 * Math.PI * 24}
+                strokeDashoffset={2 * Math.PI * 24 * (1 - autoProgress)}
+              />
+            </svg>
+            <span>{hoverSide === 'left' ? '←' : '→'}</span>
+          </div>
+        )}
         {experiences.map((item, idx) => {
           const total = experiences.length;
           let diff = ((idx - activeIndex) % total + total) % total;
@@ -517,12 +533,6 @@ export function Experience() {
                 filter,
                 opacity,
                 zIndex
-              }}
-              onClick={() => {
-                if (!isCenter) {
-                  setActiveIndex(idx);
-                  emitSparks(14);
-                }
               }}
             >
               <article className={styles.cardBody} data-string={isCenter ? "spotlight" : undefined}>
