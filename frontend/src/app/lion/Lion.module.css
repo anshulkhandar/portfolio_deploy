@@ -1,0 +1,382 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+.page {
+  --bg-obsidian: #050505;
+  --surface-charcoal: #111113;
+  --gold: #D4AF37;
+  --amber: #FF9F1C;
+  --text-primary: #F5F2EB;
+  --text-muted: #9A958C;
+  --font-serif: 'Cinzel', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Inter', sans-serif;
+
+  min-height: 100vh;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  position: relative;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+.page a,
+.page button {
+  cursor: none;
+}
+
+/* Custom Golden Ring Cursor */
+.customCursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, background 0.25s ease, border-color 0.25s ease, filter 0.25s ease;
+  will-change: transform;
+}
+
+.customCursorActive {
+  width: 68px;
+  height: 68px;
+  margin-left: -34px;
+  margin-top: -34px;
+  background: radial-gradient(circle, rgba(255, 159, 28, 0.28) 0%, rgba(212, 175, 55, 0.08) 60%, transparent 100%);
+  border-color: var(--amber);
+  filter: blur(1px);
+}
+
+/* Architectural Grid + Mouse Spotlight */
+.gridOverlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    linear-gradient(to right, rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(212, 175, 55, 0.16) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px, 64px 64px;
+}
+
+.gridSpotlight {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(212, 175, 55, 0.12),
+    rgba(255, 159, 28, 0.04) 40%,
+    transparent 70%
+  );
+}
+
+/* Floating Glassmorphic Pill Navbar */
+.navWrapper {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  width: min(92vw, 760px);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 10px 24px;
+  border-radius: 9999px;
+  background: rgba(17, 17, 19, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  font-size: 0.9rem;
+  color: var(--gold);
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+}
+
+.navLink {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.navLink:hover {
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.ctaBtn {
+  position: relative;
+  overflow: hidden;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #D4AF37 0%, #FF9F1C 50%, #D4AF37 100%);
+  background-size: 200% auto;
+  color: #050505;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  transition: background-position 0.4s ease, box-shadow 0.3s ease;
+}
+
+.ctaBtn:hover {
+  background-position: right center;
+  box-shadow: 0 0 24px rgba(255, 159, 28, 0.45);
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 24px 60px;
+  text-align: center;
+  perspective: 1200px;
+}
+
+.heroTag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.heroTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.08;
+  margin-bottom: 16px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #D4AF37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.heroSub {
+  max-width: 560px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.lionStage {
+  position: relative;
+  width: min(86vw, 440px);
+  height: min(86vw, 440px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 0.12s ease-out;
+}
+
+.lionSvg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.28));
+  transition: opacity 0.2s linear, transform 0.2s linear;
+}
+
+.lionFacet {
+  transform-origin: center;
+  animation: facetBreathe 4.2s ease-in-out infinite;
+}
+
+.lionEye {
+  fill: var(--amber);
+  filter: drop-shadow(0 0 10px var(--amber));
+  animation: eyePulse 2.4s ease-in-out infinite;
+}
+
+@keyframes facetBreathe {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes eyePulse {
+  0%, 100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 16px var(--amber));
+  }
+}
+
+.particleCanvas {
+  position: absolute;
+  inset: -80px;
+  pointer-events: none;
+}
+
+/* Bento Grid Section */
+.bentoSection {
+  position: relative;
+  z-index: 10;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 24px 140px;
+}
+
+.sectionHeader {
+  margin-bottom: 48px;
+}
+
+.sectionLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.sectionTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  letter-spacing: 0.08em;
+}
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+
+.bentoCard {
+  position: relative;
+  background: var(--surface-charcoal);
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  border-radius: 20px;
+  padding: 28px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+
+.bentoCardVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bentoCard:hover {
+  border-color: rgba(255, 159, 28, 0.55);
+}
+
+/* Glowing Golden Border-Beam on Hover */
+.bentoCard::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--beam-angle, 0deg), transparent 70%, var(--gold) 88%, var(--amber) 95%, transparent 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.bentoCard:hover::before {
+  opacity: 1;
+  animation: spinBeam 2.6s linear infinite;
+}
+
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spinBeam {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.span7 { grid-column: span 12; }
+.span5 { grid-column: span 12; }
+.span4 { grid-column: span 12; }
+.span8 { grid-column: span 12; }
+
+@media (min-width: 900px) {
+  .span7 { grid-column: span 7; }
+  .span5 { grid-column: span 5; }
+  .span4 { grid-column: span 4; }
+  .span8 { grid-column: span 8; }
+}
+
+.cardIndex {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  margin-bottom: 14px;
+}
+
+.cardTitle {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.cardDesc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .navLinks { display: none; }
+  .page, .page a, .page button { cursor: auto; }
+  .customCursor { display: none; }
+}
+
