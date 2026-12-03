@@ -230,8 +230,10 @@
   z-index: 5;
   flex: 1;
   padding: 28px 32px;
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
+  overscroll-behavior: contain;
 }
 
 .gridScrollArea::-webkit-scrollbar {
